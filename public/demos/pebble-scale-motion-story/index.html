@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairnworks Studio · Site engineering and stone masonry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Wix+Madefor+Display:wght@700&family=Wix+Madefor+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#FAF8F4;--ink:#242721;--muted:#54594D;--cta:#414D39;--accent:#657153;--line:#d5d5c8;--stage-height:100svh;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 1rem/1.55 "Wix Madefor Text",sans-serif}
+header,main{width:min(100% - 2*clamp(18px,4vw,65px),1500px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+header strong{font-size:1.2rem}header span{text-align:right}
+header span,.kicker,figcaption,.scrubber{font:400 .72rem/1.4 "DM Mono",monospace;letter-spacing:.035em;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(26px,5vw,84px);align-items:start}
+.stage{position:sticky;top:0;height:var(--stage-height);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+figure{margin:0;display:grid;background:#fff;border:1px solid var(--line);min-height:0}
+svg{display:block;width:100%;height:min(61svh,650px);min-height:0}
+figcaption{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.scrubber{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.scrubber a{color:var(--muted);text-decoration:none;border-top:2px solid var(--line);padding:7px 2px 4px}
+.scrubber a[aria-current]{border-color:var(--cta);color:var(--ink)}
+.story{min-width:0}
+section{min-height:100svh;scroll-snap-align:start;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;padding:26px 0}
+.kicker{margin:0 0 12px;text-transform:uppercase}
+h1,h2{font:700 clamp(2.4rem,4.55vw,5.4rem)/1.08 "Wix Madefor Display",sans-serif;letter-spacing:-.035em;margin:0;max-width:13ch}
+h2{font-size:clamp(1.95rem,3.35vw,4rem)}
+section p:not(.kicker){max-width:39ch;color:var(--muted);margin:12px 0 0}
+.facts{width:100%;max-width:45ch;margin:16px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.facts dt{font-weight:600}.facts dd{margin:0;color:var(--muted)}
+.cta{display:inline-flex;justify-content:center;align-items:center;background:var(--cta);color:#fff;border:0;border-radius:2px;padding:.55rem .9rem;text-decoration:none;font:600 .9rem/1.45 "Wix Madefor Text",sans-serif;cursor:pointer;margin-top:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;width:100%;max-width:35rem;margin-top:10px}
+label{display:grid;gap:2px;font-size:.78rem;font-weight:600}
+label:last-of-type,.form-actions,.request-output{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0;padding:.38rem .45rem;border:1px solid #aaa898;border-radius:2px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+textarea{resize:vertical}
+.form-actions .cta{margin:0}
+#form-status{font-size:.8rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:740px){
+  :root{--stage-height:calc(clamp(105px,23svh,215px) + 83px)}
+  html{scroll-padding-top:var(--stage-height)}
+  header{padding-block:10px}header span{max-width:14ch}
+  main{display:block}
+  .stage{z-index:1;background:var(--canvas);justify-content:flex-start;padding-block:6px;gap:5px}
+  svg{height:clamp(105px,23svh,215px)}
+  figcaption{padding:4px 8px}
+  .scrubber a{padding:4px 1px;font-size:.66rem}
+  section{min-height:calc(100svh - var(--stage-height));padding-block:16px}
+  h1{font-size:clamp(2.36rem,10vw,4rem)}
+  .kicker{margin-bottom:8px}
+  .facts{margin-top:10px}.facts div{padding:5px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><strong>Cairnworks Studio</strong><span>Site engineering / Stone masonry</span></header>
+<main>
+  <aside class="stage" aria-label="Site study drawings">
+    <figure>
+      <svg viewBox="0 0 720 460" role="img" aria-labelledby="survey-title">
+        <title id="survey-title">A field sample, parcel contours and a foundation elevation at increasing scales</title>
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e9eae2"/></pattern>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V8" stroke="#b4b6a8" stroke-width="2"/></pattern>
+          <radialGradient id="mineral" cx=".34" cy=".28" r=".79"><stop stop-color="#ebe6d8"/><stop offset=".63" stop-color="#c9bda6"/><stop offset="1" stop-color="#91856f"/></radialGradient>
+          <radialGradient id="mineral-shadow"><stop stop-color="#7d715b" stop-opacity=".39"/><stop offset="1" stop-color="#7d715b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M0 0h720v460H0z" fill="url(#grid)"/>
+        <path d="M360 33v394M48 228h624" stroke="#dfe1d6" stroke-dasharray="3 6"/>
+        <g id="origin" fill="none">
+          <ellipse cx="370" cy="331" rx="131" ry="29" fill="url(#mineral-shadow)"/>
+          <path d="M258 249q-4-44 32-77t73-43q54-15 83 31t23 102q-9 50-58 66-31 9-76-4t-77-75Z" fill="url(#mineral)" stroke="#93846d"/>
+          <path d="M274 209q33 23 79 4t105-26M264 250q41 22 104 1t104-21M283 287q54 13 95-9t86-19" stroke="#f8f2e6" stroke-opacity=".72"/>
+          <path d="M289 167l22 24m62-56 14 30m40 99-12 31m-98-42 11 25m71-90 10 11m-73-25-15 12" stroke="#8d7d63" stroke-opacity=".55"/>
+        </g>
+        <g id="parcel" opacity="0" fill="none" stroke="#6d795e" stroke-width="1.75">
+          <path d="M89 328C180 270 104 139 257 104S419 64 481 121s149 17 159 101-68 79-126 116-126 76-224 55S160 394 89 328Z" fill="#f4f4eb"/>
+          <path d="M120 317c96-64 46-157 161-185s128-29 188 17 136 26 137 77-65 61-117 95-121 65-196 45-115-6-173-49Z"/>
+          <path d="M158 304c91-64 54-122 151-144s107-14 150 23 108 18 107 49-49 50-95 77-101 44-162 32-97-9-151-37Z"/>
+          <path d="M206 289c59-48 58-83 128-100s91 5 121 27 68 1 68 22-36 37-73 57-76 29-116 20-80-8-128-26Z"/>
+          <path d="M212 158 482 108l73 204-269 66z" stroke="#8c5e41" stroke-dasharray="6 6"/>
+          <path d="M251 249 459 194" stroke="#414d39" stroke-width="2.5"/>
+          <g fill="#414d39" stroke="none" font-family="DM Mono,monospace" font-size="15">
+            <text x="249" y="235">A</text><text x="462" y="188">A′</text><text x="535" y="346">104.0 m</text><text x="105" y="290">102.0 m</text>
+          </g>
+        </g>
+        <g id="foundation" opacity="0" fill="none" stroke="#4e5848" stroke-width="2">
+          <path d="M78 306l143-31 111 10 137-50 173-19v153H78z" fill="#f1eee5" stroke="none"/>
+          <path d="M78 306l143-31 111 10 137-50 173-19" stroke="#9b8268" stroke-dasharray="6 5"/>
+          <path d="M142 319h87v-70h94v-37h95v-46h95v-23h65v181h-65v24H142Z" fill="url(#hatch)"/>
+          <path d="M142 319h87v-70h94v-37h95v-46h95v-23h65" stroke-width="4"/>
+          <path d="M229 249v99m94-136v136m95-182v182m95-205v205M86 285h548" opacity=".65"/>
+          <path d="M142 375h436m-436-11v23m436-23v23M610 145v205m-10-205h20m-20 205h20" stroke="#8c5e41"/>
+          <g fill="#414d39" stroke="none" font-family="DM Mono,monospace" font-size="15">
+            <text x="87" y="271">DATUM ±0.00</text><text x="315" y="401">SECTION A–A′</text><text x="492" y="124">TOP OF WALL</text>
+          </g>
+        </g>
+        <g id="scale-mark" transform="translate(360 228)" fill="none" stroke="#657153">
+          <circle r="108" opacity=".62"/><circle r="114" stroke-dasharray="1 8" opacity=".62"/>
+          <path d="M0-123v15m123 108h-15M0 123v-15m-123-108h15" stroke-width="2"/>
+        </g>
+      </svg>
+      <figcaption><span id="sheet">Field sample / 01</span><span>Study scale <b id="scale">1×</b></span></figcaption>
+    </figure>
+    <nav class="scrubber" aria-label="Site study beats">
+      <a href="#origin-stone" aria-current="step">Origin Stone</a><a href="#site-grade">Site Grade</a><a href="#structural-datum">Structural Datum</a><a href="#request-site-study">Request Site Study</a>
+    </nav>
+  </aside>
+  <div class="story">
+    <section id="origin-stone" aria-labelledby="origin-title">
+      <p class="kicker">01 / Origin Stone</p>
+      <h1 id="origin-title">Build from the ground up.</h1>
+      <p>We survey slopes and build stonework for sites where grade, drainage and access shape the job.</p>
+      <dl class="facts"><div><dt>Field sample</dt><dd>Hand-sized stone from the proposed source</dd></div><div><dt>Material review</dt><dd>Bedding, fractures and weathered faces</dd></div></dl>
+      <a class="cta" href="#request-site-study">Request a site study</a>
+    </section>
+    <section id="site-grade" aria-labelledby="site-title">
+      <p class="kicker">02 / Site Grade</p>
+      <h2 id="site-title">Follow the fall of the land.</h2>
+      <p>We walk the parcel to trace runoff and plan access before laying out walls and paths.</p>
+      <dl class="facts"><div><dt>Grade survey</dt><dd>Spot levels at breaks in slope</dd></div><div><dt>Drainage review</dt><dd>Flow paths and potential discharge points</dd></div></dl>
+    </section>
+    <section id="structural-datum" aria-labelledby="datum-title">
+      <p class="kicker">03 / Structural Datum</p>
+      <h2 id="datum-title">Set the levels before excavation.</h2>
+      <p>We coordinate top-of-wall levels and footing steps with the survey and structural team.</p>
+      <dl class="facts"><div><dt>Control line</dt><dd>Shared benchmark for layout and excavation</dd></div><div><dt>Section review</dt><dd>Wall steps, drainage zone and bearing level</dd></div></dl>
+    </section>
+    <section id="request-site-study" aria-labelledby="request-title">
+      <p class="kicker">04 / Request Site Study</p>
+      <h2 id="request-title">Tell us about your site.</h2>
+      <p>Share the location and what you plan to build. The first review covers site access and available survey records.</p>
+      <form id="study-form">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Site address<input name="site" autocomplete="street-address" required></label>
+        <label>Scope<select name="scope" required><option value="">Select scope</option><option>Retaining walls</option><option>Foundation coordination</option><option>Site grading and drainage</option><option>Stonework and paths</option></select></label>
+        <label>Project notes<textarea name="notes" rows="2" placeholder="Proposed work, survey availability and target date"></textarea></label>
+        <div class="form-actions"><button class="cta" type="submit">Prepare site-study request</button></div>
+        <p id="form-status" role="status" hidden></p>
+        <label class="request-output" id="request-output" hidden style="display:none">Request summary<textarea id="summary" rows="4" readonly></textarea></label>
+      </form>
+    </section>
+  </div>
+</main>
+<script>
+const sections=[...document.querySelectorAll('.story section')];
+const beatLinks=[...document.querySelectorAll('.scrubber a')];
+const ring=document.querySelector('#scale-mark');
+const origin=document.querySelector('#origin');
+const parcel=document.querySelector('#parcel');
+const foundation=document.querySelector('#foundation');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const sheets=['Field sample / 01','Grade survey / 02','Foundation section / 03','Study brief / 04'];
+const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+const ease=value=>value*value*(3-2*value);
+let queued=false;
+function update() {
+  queued=false;
+  const scrollPadding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+  const starts=sections.map(section=>section.getBoundingClientRect().top-scrollPadding);
+  const after=starts.findIndex(start=>start>0);
+  const index=after<0 ? 2 : Math.max(0,after-1);
+  let position=index+clamp(-starts[index]/(starts[index+1]-starts[index]),0,1);
+  const active=Math.round(position);
+  if (reduced.matches) position=active;
+  const mineralMix=ease(clamp(position,0,1));
+  const gradeMix=ease(clamp(position-1,0,1));
+  const briefMix=ease(clamp(position-2,0,1));
+  origin.setAttribute('opacity',1-mineralMix);
+  origin.setAttribute('transform','translate(360 228) scale('+(1+.4*mineralMix)+') translate(-360 -228)');
+  parcel.setAttribute('opacity',mineralMix*(1-gradeMix));
+  foundation.setAttribute('opacity',gradeMix*(1-.26*briefMix));
+  ring.setAttribute('transform','translate(360 228) scale('+(1+.24*mineralMix+.29*gradeMix+.12*briefMix)+')');
+  ring.setAttribute('opacity',1-.45*briefMix);
+  const ratio=Math.round(10**(Math.min(2,position)*2));
+  document.querySelector('#scale').textContent=ratio.toLocaleString('en-US')+'×';
+  document.querySelector('#sheet').textContent=sheets[active];
+  beatLinks.forEach((link,i)=>i===active?link.setAttribute('aria-current','step'):link.removeAttribute('aria-current'));
+}
+function scheduleUpdate() {
+  if (!queued) {
+    queued=true;
+    requestAnimationFrame(update);
+  }
+}
+addEventListener('scroll',scheduleUpdate,{passive:true});
+addEventListener('resize',scheduleUpdate);
+reduced.addEventListener('change',scheduleUpdate);
+update();
+const form=document.querySelector('#study-form');
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const request=new FormData(form);
+  const summary=document.querySelector('#summary');
+  summary.value=['Site-study request','Name: '+request.get('name'),'Email: '+request.get('email'),'Site: '+request.get('site'),'Scope: '+request.get('scope'),'Notes: '+(request.get('notes')||'None provided')].join('\n');
+  const output=document.querySelector('#request-output');
+  output.hidden=false;
+  output.style.display='grid';
+  const status=document.querySelector('#form-status');
+  status.hidden=false;
+  status.textContent='Request prepared. Copy the details to share with the studio.';
+  summary.focus();
+  summary.select();
+});
+</script>
+</body>
+</html>

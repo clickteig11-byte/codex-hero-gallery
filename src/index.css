@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply m-0 bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+@layer components {
+  .filter-label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+
+  .filter-input {
+    @apply block min-h-11 w-full min-w-0 rounded-md border border-line bg-white px-3 text-base text-ink placeholder:text-muted;
+  }
+
+  .category-pill {
+    @apply min-h-9 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium transition-colors hover:border-muted/50;
+  }
+
+  .category-pill[aria-pressed='true'] {
+    @apply border-ink bg-ink text-white;
+  }
+
+  .metadata-badge {
+    @apply rounded-md border border-line bg-canvas px-2 py-0.5 text-xs font-medium text-muted;
+  }
+
+  .score-badge {
+    @apply shrink-0 rounded-md bg-stone px-2 py-1 font-mono text-xs font-semibold tabular-nums text-ink;
+  }
+
+  .toolbar-button {
+    @apply inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-2.5 py-1.5 text-sm font-medium leading-tight transition-colors hover:bg-stone;
+  }
+
+  .toolbar-button svg {
+    @apply shrink-0;
+  }
+
+  .demo-viewer {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .markdown-drawer {
+    animation: drawer-in 180ms ease-out both;
+  }
+
+  .markdown-content {
+    @apply grid min-w-0 gap-4 leading-relaxed;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-content :is(h1, h2, h3, h4, h5, h6) {
+    @apply mt-3 font-serif leading-tight;
+  }
+
+  .markdown-content h1 {
+    @apply mt-0 text-4xl;
+  }
+
+  .markdown-content h2 {
+    @apply text-3xl;
+  }
+
+  .markdown-content :is(h3, h4, h5, h6) {
+    @apply text-2xl;
+  }
+
+  .markdown-content blockquote {
+    @apply space-y-2 border-l-2 border-line bg-canvas px-4 py-3 text-muted;
+  }
+
+  .markdown-content :is(ol, ul) {
+    @apply space-y-1.5 pl-6;
+  }
+
+  .markdown-content ol {
+    @apply list-decimal;
+  }
+
+  .markdown-content ul {
+    @apply list-disc;
+  }
+
+  .markdown-content li > :not(:first-child) {
+    @apply mt-1.5;
+  }
+
+  .markdown-content hr {
+    @apply border-line;
+  }
+
+  .markdown-content code {
+    @apply rounded bg-stone px-1 py-0.5 font-mono text-[0.875em];
+  }
+
+  .markdown-content pre {
+    @apply min-w-0 overflow-x-auto rounded-lg border border-line bg-stone p-3 text-sm;
+    overflow-wrap: normal;
+  }
+
+  .markdown-content pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .markdown-content table {
+    @apply w-full border-collapse text-sm;
+    overflow-wrap: normal;
+  }
+
+  .markdown-content :is(th, td) {
+    @apply border border-line px-3 py-2 align-top;
+  }
+
+  .markdown-content th {
+    @apply bg-canvas font-semibold;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(min(2rem, 10%));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-drawer {
+    animation: none;
+  }
+}

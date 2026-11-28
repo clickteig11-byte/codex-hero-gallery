@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispatch Desk</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono&amp;display=swap">
+  <style>
+    :root { --bg-canvas:#FBFBFC; --ink-primary:#141619; --ink-muted:#525866; --cta-bg:#141619; --accent:#D4D7DD; color-scheme:light; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg-canvas); color:var(--ink-primary); font:400 1rem/1.55 Geist,sans-serif; }
+    .hero { position:relative; isolation:isolate; overflow:hidden; min-height:100svh; display:grid; grid-template-rows:auto 1fr; }
+    .hero::before, .hero::after { content:""; position:absolute; z-index:-1; pointer-events:none; width:min(72vw, 61rem); height:min(58vh, 32rem); background-image:radial-gradient(var(--accent) 1.25px, transparent 1.25px); background-size:16px 16px; }
+    .hero::before { top:0; right:0; mask-image:radial-gradient(ellipse at top right, black, transparent 70%); }
+    .hero::after { bottom:0; left:0; mask-image:radial-gradient(ellipse at bottom left, black, transparent 70%); }
+    header { padding:1.5rem clamp(1.25rem, 5vw, 5rem); }
+    header a { color:inherit; font-weight:700; text-decoration:none; letter-spacing:-.02em; }
+    .content { width:min(100%, 47rem); margin:auto; padding:3.5rem 1.25rem 6rem; text-align:center; }
+    .eyebrow { font:400 .75rem/1.5 "Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); }
+    h1 { margin:.75rem 0; font:650 clamp(3rem, 6.9vw, 6.75rem)/1.08 Geist,sans-serif; letter-spacing:-.03em; }
+    .intro { max-width:32rem; margin:0 auto 2rem; color:var(--ink-muted); font-size:1.05rem; }
+    form { display:flex; align-items:center; gap:.6rem; padding:.55rem .65rem .55rem 1rem; background:white; border:1px solid #E2E5EC; border-radius:999px; box-shadow:0 10px 26px rgb(20 22 25 / .07); }
+    form svg { flex:none; color:var(--ink-muted); }
+    input { flex:1; width:0; min-width:0; padding:.4rem .2rem; border:0; border-radius:.25rem; color:inherit; font:inherit; }
+    input::placeholder { color:var(--ink-muted); }
+    button { cursor:pointer; font:500 .85rem/1.35 Geist,sans-serif; }
+    .shortcut { flex:none; padding:.4rem .55rem; border:1px solid #E2E5EC; border-radius:.45rem; background:#F6F7F9; color:var(--ink-muted); font:400 .75rem/1.35 "Geist Mono",monospace; }
+    :focus-visible { outline:2px solid #3F5670; outline-offset:3px; }
+    .chips { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-top:1rem; }
+    .chips button { padding:.5rem .75rem; border:1px solid #D6D9E0; border-radius:999px; background:white; color:#3F4451; }
+    .chips button:hover, .chips button[aria-pressed="true"] { background:#EAEFF4; border-color:#AAB7C5; }
+    .result { margin-top:1.25rem; padding:.75rem 1rem; border-left:2px solid #8896A6; text-align:left; background:white; color:var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <header><a href="./index.html">Dispatch Desk</a></header>
+    <section class="content" aria-labelledby="headline">
+      <p class="eyebrow">Support operations</p>
+      <h1 id="headline">Run the support queue.</h1>
+      <p class="intro">Find the tickets that need a reply, an owner, or a handoff before the next shift.</p>
+      <form id="palette" role="search">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4 4"/></svg>
+        <input id="query" type="search" autocomplete="off" aria-label="Search support actions" aria-controls="actions" aria-keyshortcuts="Meta+K Control+K" placeholder="Find a support action…">
+        <button class="shortcut" type="button" aria-label="Focus support action search"><kbd>⌘K</kbd></button>
+      </form>
+      <div class="chips" id="actions" role="group" aria-label="Support actions">
+        <button type="button" aria-pressed="false" data-keywords="triage assign owner" data-result="Three billing tickets need an owner. The oldest arrived 45 minutes ago.">Unassigned tickets</button>
+        <button type="button" aria-pressed="false" data-keywords="priority overdue response" data-result="Two tickets are due for a first reply in the next hour. The oldest is a failed invoice payment.">Replies due soon</button>
+        <button type="button" aria-pressed="false" data-keywords="shift handoff team notes" data-result="Confirm ownership of the refund queue and check yesterday’s payment retry issue before handoff.">Shift handoff</button>
+        <button type="button" aria-pressed="false" data-keywords="waiting customer reopen" data-result="Four tickets are waiting for customer replies. The oldest was updated two days ago.">Awaiting customers</button>
+      </div>
+      <div role="status" aria-atomic="true"><div class="result" hidden></div></div>
+    </section>
+  </main>
+  <script>
+    const query = document.querySelector('#query');
+    const actions = [...document.querySelectorAll('#actions button')];
+    const result = document.querySelector('.result');
+
+    function showResult(message) {
+      result.hidden = !message;
+      result.textContent = message;
+    }
+    function filterActions() {
+      const terms = query.value.toLowerCase().trim().split(/\s+/);
+      actions.forEach(action => {
+        const searchable = (action.textContent + ' ' + action.dataset.keywords).toLowerCase();
+        action.hidden = !terms.every(term => searchable.includes(term));
+        action.setAttribute('aria-pressed', 'false');
+      });
+      showResult(actions.every(action => action.hidden) ? 'No matching support actions.' : '');
+    }
+    function runAction(action) {
+      actions.forEach(item => item.setAttribute('aria-pressed', item === action));
+      showResult('Sample queue — ' + action.dataset.result);
+    }
+    query.addEventListener('input', filterActions);
+    actions.forEach(action => action.addEventListener('click', () => runAction(action)));
+    document.querySelector('#palette').addEventListener('submit', event => {
+      event.preventDefault();
+      const firstMatch = actions.find(action => !action.hidden);
+      if (firstMatch) runAction(firstMatch);
+    });
+    document.querySelector('.shortcut').addEventListener('click', () => query.focus());
+    document.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        query.focus();
+      }
+      if (event.target === query && event.key === 'Escape') {
+        query.value = '';
+        filterActions();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catchment Works | Texas Rainwater Tank Sizing</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --canvas:#FFFFFF; --paper:#FAF8F4; --ink:#111827; --muted:#4B5563; --cta:#15803D; --accent:#E6F4EA; --rule:#d7ddd4; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:1.05rem/1.55 Figtree,sans-serif }
+  .shell { width:min(100% - 96px,1120px); margin:auto }
+  header { display:flex; min-height:76px; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--rule) }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:700 }
+  .brand svg { width:27px; color:var(--cta); flex:none }
+  .mono { font:500 .75rem/1.5 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase }
+  header .mono { color:var(--muted) }
+  .intro { position:relative; padding:clamp(42px,6vw,80px) 0 32px; isolation:isolate; overflow:hidden }
+  .intro svg { position:absolute; z-index:-1; width:min(39%,420px); height:auto; right:2%; bottom:5%; color:#b8d4bb }
+  .eyebrow { color:#176339 }
+  h1 { font:700 clamp(2.75rem,5.4vw,5.15rem)/1.08 "Plus Jakarta Sans",sans-serif; letter-spacing:-.025em; max-width:14ch; margin:12px 0 }
+  .intro p { margin:0; max-width:49ch; color:var(--muted) }
+  .estimator { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); border:1px solid var(--rule); background:var(--paper); margin-bottom:36px }
+  form { display:grid; gap:18px; align-content:center; padding:clamp(18px,3.2vw,42px) }
+  label { display:block; font-size:.91rem; font-weight:700; margin-bottom:6px }
+  .roof { display:grid; align-items:center; gap:12px; grid-template-columns:minmax(0,1fr) 8.25rem }
+  input, select, button { font:inherit; color:inherit }
+  input[type="range"] { width:100%; margin:0; accent-color:var(--cta); cursor:pointer }
+  .number { position:relative }
+  .number span { position:absolute; right:10px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted); font-size:.75rem }
+  input[type="number"], select { width:100%; height:43px; border:1px solid #a6b1a5; border-radius:4px; background:white; padding:5px 9px; font-size:.95rem }
+  input[type="number"] { padding-right:43px }
+  select { padding-right:18px }
+  button { width:fit-content; border:0; border-radius:4px; padding:10px 15px; background:var(--cta); color:#fff; font-weight:700; cursor:pointer }
+  .results { background:var(--accent); padding:clamp(18px,3.2vw,42px); display:grid; align-content:center; border-left:1px solid var(--rule); min-width:0 }
+  .results .mono { color:#215637 }
+  .figure { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 8px; margin-bottom:13px }
+  output { font:700 clamp(2.15rem,3.5vw,3.5rem)/1.12 "Plus Jakarta Sans",sans-serif; letter-spacing:-.035em }
+  .storage { padding-top:14px; border-top:1px solid #b9d1bc }
+  .storage output { font-size:clamp(1.6rem,2.3vw,2.25rem) }
+  .results p { font-size:.82rem; max-width:49ch; color:#345340; margin:0 }
+  :focus-visible { outline:2px solid #185C33; outline-offset:3px }
+  @media (max-width:720px) {
+    .shell { width:calc(100% - 32px) }
+    header { min-height:60px }
+    header .mono, .intro svg { display:none }
+    .intro { padding:34px 0 24px }
+    h1 { font-size:clamp(2.45rem,10vw,3.6rem) }
+    .estimator { grid-template-columns:minmax(0,1fr); margin-bottom:24px }
+    .results { border-left:0; border-top:1px solid var(--rule) }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><svg viewBox="0 0 28 32" fill="none" aria-hidden="true"><path d="M14 2C9 10 4 15 4 21a10 10 0 0 0 20 0c0-6-5-11-10-19Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 22c3-3 8 2 12-1m-10 5c2-1 5 1 7 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Catchment Works</div>
+    <span class="mono">Texas rainwater systems</span>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="mono eyebrow">Residential rainwater planning</div>
+      <h1>How many gallons can your roof capture?</h1>
+      <p>Enter your roof’s horizontal catchment area and choose a Texas rainfall preset to estimate annual harvest and a starting cistern size.</p>
+      <svg viewBox="0 0 420 240" fill="none" aria-hidden="true">
+        <path d="M39 105 202 29l160 76m-306 0h289m-280 0v27h268v-27m-12 27v40h-29m-235 0h263" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M65 121h268m-204-16 73-36 77 36m-16 27v40m-132-40v40" stroke="currentColor" stroke-dasharray="4 7"/>
+        <path d="M292 170c-16 0-29 5-29 11v38c0 6 13 11 29 11s29-5 29-11v-38c0-6-13-11-29-11Zm-29 11c0 6 13 11 29 11s29-5 29-11" stroke="currentColor" stroke-width="1.7"/>
+        <path d="m114 33-9 15m32-22-9 15m181-4-9 15m30-7-9 15" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+    </div>
+    <section class="estimator" aria-label="Rainwater estimator">
+      <form>
+        <div>
+          <label for="roof-area">Roof catchment area</label>
+          <div class="roof">
+            <input id="roof-slider" type="range" min="250" max="20000" value="2400" step="1" aria-label="Roof catchment area in square feet">
+            <div class="number"><input id="roof-area" type="number" min="250" max="20000" step="1" value="2400" required aria-label="Roof catchment area in square feet"><span aria-hidden="true">sq ft</span></div>
+          </div>
+        </div>
+        <div>
+          <label for="rainfall">Regional rainfall preset</label>
+          <select id="rainfall">
+            <option value="10">Far West Texas · 10 in/yr</option>
+            <option value="19">Texas Panhandle · 19 in/yr</option>
+            <option value="32" selected>Hill Country · 32 in/yr</option>
+            <option value="38">North Texas · 38 in/yr</option>
+            <option value="50">Upper Gulf Coast · 50 in/yr</option>
+          </select>
+        </div>
+        <button type="submit">Calculate Gallons <span aria-hidden="true">↓</span></button>
+      </form>
+      <div class="results" tabindex="-1" aria-label="Estimated rainwater and cistern size">
+        <div class="mono" id="annual-label">Annual roof harvest</div>
+        <div class="figure"><output id="annual" aria-labelledby="annual-label" for="roof-slider roof-area rainfall">47,846</output> <span>gal / year</span></div>
+        <div class="storage">
+          <div class="mono" id="capacity-label">Recommended starting cistern</div>
+          <div class="figure"><output id="capacity" aria-labelledby="capacity-label" for="roof-slider roof-area rainfall">3,000</output> <span>gal</span></div>
+        </div>
+        <p>Rainfall presets are rounded planning inputs. Cistern sizing uses two inches of roof runoff, rounded up to the next 500 gallons. Match final storage to water demand and dry spells.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  const form = document.querySelector('form');
+  const slider = document.getElementById('roof-slider');
+  const area = document.getElementById('roof-area');
+  const rainfall = document.getElementById('rainfall');
+  const annual = document.getElementById('annual');
+  const capacity = document.getElementById('capacity');
+  const gallons = new Intl.NumberFormat('en-US');
+
+  function calculate() {
+    const roofSqFt = area.valueAsNumber;
+    if (!area.validity.valid) {
+      annual.value = '—';
+      capacity.value = '—';
+      return;
+    }
+
+    const annualInches = Number(rainfall.value);
+    const harvest = Math.round(roofSqFt * 0.623 * annualInches);
+    const cistern = Math.ceil(roofSqFt * 0.623 * 2 / 500) * 500;
+    annual.value = gallons.format(harvest);
+    capacity.value = gallons.format(cistern);
+  }
+
+  slider.addEventListener('input', () => {
+    area.value = slider.value;
+    calculate();
+  });
+  area.addEventListener('input', () => {
+    if (area.validity.valid) slider.value = area.value;
+    calculate();
+  });
+  rainfall.addEventListener('change', calculate);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    calculate();
+    document.querySelector('.results').focus();
+  });
+</script>
+</body>
+</html>

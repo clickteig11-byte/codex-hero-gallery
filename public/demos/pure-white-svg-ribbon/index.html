@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin House</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,550;1,550&amp;display=swap">
+  <style>
+    :root { --bg-canvas:#FFFFFF; --ink-primary:#141414; --ink-muted:#5A5A5E; --cta-bg:#0D0D0D; --accent:#D9D2FF; color-scheme:light; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg-canvas); color:var(--ink-primary); font:400 1rem/1.55 "DM Sans",sans-serif; }
+    .hero { position:relative; isolation:isolate; overflow:hidden; min-height:100svh; display:grid; grid-template-rows:auto 1fr; }
+    header { padding:1.5rem clamp(1.25rem, 5vw, 5rem); }
+    header a { color:inherit; text-decoration:none; font:550 1.4rem/1.1 Fraunces,serif; }
+    .copy { width:100%; align-self:center; padding:2.5rem 1.25rem clamp(10rem, 28vh, 18rem); text-align:center; }
+    .eyebrow { margin:0 0 1rem; font:400 .75rem/1.5 "DM Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); }
+    h1 { margin:0; font:550 clamp(2.75rem, 7.75vw, 7.5rem)/1.08 Fraunces,serif; letter-spacing:-.025em; }
+    h1 span { display:block; }
+    .intro { margin:1rem auto 1.65rem; color:var(--ink-muted); font-size:1.05rem; }
+    .actions { display:flex; gap:.6rem; justify-content:center; }
+    button { cursor:pointer; }
+    .actions button, dialog button { padding:.75rem clamp(.85rem, 3vw, 1.35rem); border:1px solid #D4D4D8; border-radius:999px; background:white; color:inherit; font:600 .9rem/1.2 "DM Sans",sans-serif; }
+    .actions .primary { border-color:var(--cta-bg); background:var(--cta-bg); color:white; }
+    :focus-visible { outline:2px solid #5D43A2; outline-offset:4px; }
+    .ribbons { position:absolute; z-index:-1; inset:auto 0 0; width:100%; height:34%; pointer-events:none; }
+    .ribbons path { mix-blend-mode:multiply; }
+    dialog { width:min(31rem, calc(100% - 2.5rem)); background:white; color:inherit; border:1px solid #D4D4D8; border-radius:1rem; padding:1.5rem; }
+    dialog::backdrop { background:rgb(20 20 20 / .2); }
+    dialog h2 { margin:0; font:550 1.9rem/1.08 Fraunces,serif; letter-spacing:-.025em; }
+    textarea { display:block; width:100%; min-height:7rem; margin:1rem 0; padding:.75rem; border:1px solid #929298; border-radius:.5rem; font:inherit; resize:vertical; }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <header><a href="./index.html">Margin House</a></header>
+    <section class="copy" aria-labelledby="headline">
+      <p class="eyebrow">Writing tools for essayists</p>
+      <h1 id="headline"><span>Find the thread.</span><span><em>Write the essay.</em></span></h1>
+      <p class="intro">Turn scattered notes into an outline you can write from.</p>
+      <div class="actions">
+        <button type="button" class="primary" data-panel="draft">Start an outline</button>
+        <button type="button" data-panel="example">Read an example</button>
+      </div>
+    </section>
+    <svg class="ribbons" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lavender"><stop stop-color="#D9D2FF"/><stop offset="1" stop-color="#C9EEFF"/></linearGradient>
+        <linearGradient id="blue"><stop stop-color="#E0F7F4"/><stop offset=".65" stop-color="#C9EEFF"/><stop offset="1" stop-color="#D9D2FF"/></linearGradient>
+        <linearGradient id="mint"><stop stop-color="#C9EEFF"/><stop offset=".7" stop-color="#E0F7F4"/></linearGradient>
+      </defs>
+      <path fill="url(#lavender)" opacity=".65" d="M-36 214C205 22 440 32 708 181C956 318 1166 224 1476 37L1476 114C1183 293 954 359 700 246C446 133 235 79 -36 286Z"/>
+      <path fill="url(#blue)" opacity=".62" d="M-36 119C262 294 464 318 726 210C985 103 1174 12 1476 163L1476 231C1195 93 992 157 755 270C485 400 219 352 -36 190Z"/>
+      <path fill="url(#mint)" opacity=".62" d="M-36 297C268 172 447 189 715 279C983 369 1177 279 1476 112L1476 185C1213 333 987 399 710 335C450 275 260 228 -36 351Z"/>
+    </svg>
+  </main>
+  <dialog id="draft" aria-labelledby="draft-title">
+    <h2 id="draft-title">Start an outline</h2>
+    <p>Write down the scene that starts your essay, the question it raises, and the detail that might answer it.</p>
+    <textarea aria-label="Your outline" placeholder="Opening scene…"></textarea>
+    <button type="button">Back to Margin House</button>
+  </dialog>
+  <dialog id="example" aria-labelledby="example-title">
+    <h2 id="example-title">The last bus home</h2>
+    <ol>
+      <li>Open at the stop as the timetable changes.</li>
+      <li>Ask who gets to stay out after the last bus leaves.</li>
+      <li>Follow a night-shift worker’s route and return to the timetable.</li>
+    </ol>
+    <button type="button">Close example</button>
+  </dialog>
+  <script>
+    document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => {
+      document.getElementById(button.dataset.panel).showModal();
+    }));
+    document.querySelectorAll('dialog button').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  </script>
+</body>
+</html>

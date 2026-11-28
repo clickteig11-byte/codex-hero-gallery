@@ -1,0 +1,386 @@
+[
+  {
+    "slug": "warm-sand-aura-prompt",
+    "title": "Warm Sand Aura Prompt",
+    "conceptNumber": 1,
+    "category": "pure-code",
+    "buildMode": "pure-code",
+    "score": 96,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "001",
+      "kitName": "Warm Parchment Editorial",
+      "display": "Instrument Serif",
+      "body": "Plus Jakarta Sans",
+      "mono": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#F3ECE1",
+      "ink": "#1A1917",
+      "cta": "#141413",
+      "accent": "#FAD7C4"
+    },
+    "demoPath": "/demos/warm-sand-aura-prompt/index.html",
+    "promptPath": "/demos/warm-sand-aura-prompt/PROMPT.md",
+    "designPath": "/demos/warm-sand-aura-prompt/DESIGN.md",
+    "industry": "Architectural publishing and AI writing",
+    "tagline": "An AI writing studio for architects and the editors who publish their work."
+  },
+  {
+    "slug": "pure-white-svg-ribbon",
+    "title": "Pure White SVG Ribbon",
+    "conceptNumber": 2,
+    "category": "pure-code",
+    "buildMode": "pure-code",
+    "score": 96,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 25,
+      "surfaceContrast": 23,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "002",
+      "kitName": "Soft Literary SaaS",
+      "display": "Fraunces",
+      "body": "DM Sans",
+      "mono": "DM Mono"
+    },
+    "palette": {
+      "canvas": "#FFFFFF",
+      "ink": "#141414",
+      "cta": "#0D0D0D",
+      "accent": "#D9D2FF"
+    },
+    "demoPath": "/demos/pure-white-svg-ribbon/index.html",
+    "promptPath": "/demos/pure-white-svg-ribbon/PROMPT.md",
+    "designPath": "/demos/pure-white-svg-ribbon/DESIGN.md",
+    "industry": "Writing and editorial productivity",
+    "tagline": "Turn scattered notes into an outline you can write from."
+  },
+  {
+    "slug": "dot-matrix-command-bar",
+    "title": "Dot Matrix Command Bar",
+    "conceptNumber": 4,
+    "category": "pure-code",
+    "buildMode": "pure-code",
+    "score": 96,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "019",
+      "kitName": "Zurich Hairline",
+      "display": "Geist",
+      "body": "Geist",
+      "mono": "Geist Mono"
+    },
+    "palette": {
+      "canvas": "#FBFBFC",
+      "ink": "#141619",
+      "cta": "#141619",
+      "accent": "#D4D7DD"
+    },
+    "demoPath": "/demos/dot-matrix-command-bar/index.html",
+    "promptPath": "/demos/dot-matrix-command-bar/PROMPT.md",
+    "designPath": "/demos/dot-matrix-command-bar/DESIGN.md",
+    "industry": "Customer support operations",
+    "tagline": "Find the tickets that need a reply, an owner, or a handoff before the next shift."
+  },
+  {
+    "slug": "apricot-horizon-blur",
+    "title": "Apricot Horizon Blur",
+    "conceptNumber": 7,
+    "category": "pure-code",
+    "buildMode": "pure-code",
+    "score": 95,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 22
+    },
+    "fontKit": {
+      "kitNumber": "054",
+      "kitName": "Apricot Studio",
+      "display": "Figtree",
+      "body": "Figtree",
+      "mono": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#FFFDFB",
+      "ink": "#161514",
+      "cta": "#161514",
+      "accent": "#F9D5B8"
+    },
+    "demoPath": "/demos/apricot-horizon-blur/index.html",
+    "promptPath": "/demos/apricot-horizon-blur/PROMPT.md",
+    "designPath": "/demos/apricot-horizon-blur/DESIGN.md",
+    "industry": "Ceramics studio management",
+    "tagline": "Manage wheel bookings, class rosters, and kiln schedules in one place."
+  },
+  {
+    "slug": "hill-country-limestone-homes",
+    "title": "Hill Country Limestone Custom Homes",
+    "conceptNumber": 81,
+    "category": "blue-collar-trades",
+    "buildMode": "pure-code",
+    "score": 96,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "003",
+      "kitName": "Modern Broadsheet",
+      "display": "Newsreader",
+      "body": "Public Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#FAF8F4",
+      "ink": "#181715",
+      "cta": "#1C1917",
+      "accent": "#9A7B56"
+    },
+    "demoPath": "/demos/hill-country-limestone-homes/index.html",
+    "promptPath": "/demos/hill-country-limestone-homes/PROMPT.md",
+    "designPath": "/demos/hill-country-limestone-homes/DESIGN.md",
+    "industry": "Custom Home Building",
+    "tagline": "Homes built into the limestone ridge."
+  },
+  {
+    "slug": "blueprint-structural-steel",
+    "title": "Structural Steel & Moment Frames",
+    "conceptNumber": 123,
+    "category": "blue-collar-trades",
+    "buildMode": "pure-code",
+    "score": 95,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 23,
+      "surfaceContrast": 24,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "037",
+      "kitName": "IBM Blueprint",
+      "display": "IBM Plex Mono",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Serif"
+    },
+    "palette": {
+      "canvas": "#F7F9FC",
+      "ink": "#172A40",
+      "cta": "#224B72",
+      "accent": "#B6CDE3"
+    },
+    "demoPath": "/demos/blueprint-structural-steel/index.html",
+    "promptPath": "/demos/blueprint-structural-steel/PROMPT.md",
+    "designPath": "/demos/blueprint-structural-steel/DESIGN.md",
+    "industry": "Structural Steel",
+    "tagline": "Wide-flange steel, fitted for the field."
+  },
+  {
+    "slug": "rainwater-tank-sizing-bar",
+    "title": "Rainwater Tank Gallon Sizing Bar",
+    "conceptNumber": 187,
+    "category": "blue-collar-trades",
+    "buildMode": "pure-code",
+    "score": 95,
+    "scoreBreakdown": {
+      "antiSlop": 24,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "085",
+      "kitName": "Emerald Chat SaaS",
+      "display": "Plus Jakarta Sans",
+      "body": "Figtree",
+      "mono": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#FFFFFF",
+      "ink": "#111827",
+      "cta": "#15803D",
+      "accent": "#E6F4EA"
+    },
+    "demoPath": "/demos/rainwater-tank-sizing-bar/index.html",
+    "promptPath": "/demos/rainwater-tank-sizing-bar/PROMPT.md",
+    "designPath": "/demos/rainwater-tank-sizing-bar/DESIGN.md",
+    "industry": "Rainwater Systems",
+    "tagline": "How many gallons can your roof capture?"
+  },
+  {
+    "slug": "estate-preventative-pm-checklist",
+    "title": "Estate Preventative PM Checklist Hero",
+    "conceptNumber": 188,
+    "category": "blue-collar-trades",
+    "buildMode": "pure-code",
+    "score": 96,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 23
+    },
+    "fontKit": {
+      "kitNumber": "005",
+      "kitName": "Quiet Craft Journal",
+      "display": "Source Serif 4",
+      "body": "Manrope",
+      "mono": "Fira Code"
+    },
+    "palette": {
+      "canvas": "#FAF8F4",
+      "ink": "#242A23",
+      "cta": "#31583C",
+      "accent": "#EAF0E7"
+    },
+    "demoPath": "/demos/estate-preventative-pm-checklist/index.html",
+    "promptPath": "/demos/estate-preventative-pm-checklist/PROMPT.md",
+    "designPath": "/demos/estate-preventative-pm-checklist/DESIGN.md",
+    "industry": "Property Care",
+    "tagline": "Keep your home ready for every season."
+  },
+  {
+    "slug": "frosted-torus-sand-sphere",
+    "title": "Frosted Torus & Sand Sphere",
+    "conceptNumber": 1,
+    "category": "minimal-3d",
+    "buildMode": "threejs-3d",
+    "score": 95,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 22
+    },
+    "fontKit": {
+      "kitNumber": "001",
+      "kitName": "Warm Parchment Editorial",
+      "display": "Instrument Serif",
+      "body": "Plus Jakarta Sans",
+      "mono": "JetBrains Mono"
+    },
+    "palette": {
+      "canvas": "#FAF8F4",
+      "ink": "#261E19",
+      "cta": "#69422F",
+      "accent": "#A16A43"
+    },
+    "demoPath": "/demos/frosted-torus-sand-sphere/index.html",
+    "promptPath": "/demos/frosted-torus-sand-sphere/PROMPT.md",
+    "designPath": "/demos/frosted-torus-sand-sphere/DESIGN.md",
+    "industry": "Ceramic and cast glass studio",
+    "tagline": "Objects for quiet rooms."
+  },
+  {
+    "slug": "nested-limestone-arches",
+    "title": "Nested Limestone Arches",
+    "conceptNumber": 5,
+    "category": "minimal-3d",
+    "buildMode": "threejs-3d",
+    "score": 94,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 23,
+      "surfaceContrast": 24,
+      "conversionFit": 22
+    },
+    "fontKit": {
+      "kitNumber": "084",
+      "kitName": "Architectural Serif",
+      "display": "Castoro Titling",
+      "body": "Castoro",
+      "mono": "IBM Plex Mono"
+    },
+    "palette": {
+      "canvas": "#FAF8F4",
+      "ink": "#2C251D",
+      "cta": "#594A37",
+      "accent": "#957754"
+    },
+    "demoPath": "/demos/nested-limestone-arches/index.html",
+    "promptPath": "/demos/nested-limestone-arches/PROMPT.md",
+    "designPath": "/demos/nested-limestone-arches/DESIGN.md",
+    "industry": "Architectural stonework",
+    "tagline": "Limestone in daylight."
+  },
+  {
+    "slug": "pebble-scale-motion-story",
+    "title": "Pebble Scale Motion Story",
+    "conceptNumber": 1,
+    "category": "motion-video",
+    "buildMode": "take-one-motion",
+    "score": 94,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 23,
+      "conversionFit": 22
+    },
+    "fontKit": {
+      "kitNumber": "031",
+      "kitName": "Studio Neo-Grotesk",
+      "display": "Wix Madefor Display",
+      "body": "Wix Madefor Text",
+      "mono": "DM Mono"
+    },
+    "palette": {
+      "canvas": "#FAF8F4",
+      "ink": "#242721",
+      "cta": "#414D39",
+      "accent": "#657153"
+    },
+    "demoPath": "/demos/pebble-scale-motion-story/index.html",
+    "promptPath": "/demos/pebble-scale-motion-story/PROMPT.md",
+    "designPath": "/demos/pebble-scale-motion-story/DESIGN.md",
+    "industry": "Site engineering and stone masonry",
+    "tagline": "Build from the ground up."
+  },
+  {
+    "slug": "ember-roasters-reanimate",
+    "title": "Ember Roasters",
+    "conceptNumber": 3,
+    "category": "reanimate",
+    "buildMode": "reanimate-motion",
+    "score": 95,
+    "scoreBreakdown": {
+      "antiSlop": 25,
+      "typography": 24,
+      "surfaceContrast": 24,
+      "conversionFit": 22
+    },
+    "fontKit": {
+      "kitNumber": "002",
+      "kitName": "Soft Literary SaaS",
+      "display": "Fraunces",
+      "body": "DM Sans",
+      "mono": "DM Mono"
+    },
+    "palette": {
+      "canvas": "#FAF8F4",
+      "ink": "#30231C",
+      "cta": "#60331F",
+      "accent": "#9D472D"
+    },
+    "demoPath": "/demos/ember-roasters-reanimate/index.html",
+    "promptPath": "/demos/ember-roasters-reanimate/PROMPT.md",
+    "designPath": "/demos/ember-roasters-reanimate/DESIGN.md",
+    "industry": "Specialty coffee roasting",
+    "tagline": "Every origin has its roast."
+  }
+]

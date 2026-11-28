@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bentline Steelworks | Structural Steel &amp; Moment Frames</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --canvas:#F7F9FC; --ink:#172A40; --muted:#43566B; --cta:#224B72; --accent:#B6CDE3; --rule:#bdcddd; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:1.05rem/1.55 "IBM Plex Sans",sans-serif }
+  .shell { width:min(100% - 96px,1280px); margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:79px; border-bottom:1px solid var(--rule) }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700 }
+  .brand svg { width:29px; flex:none; color:var(--cta) }
+  .mono { font:500 .75rem/1.5 "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase }
+  header .mono, .eyebrow { color:var(--cta) }
+  main { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr); align-items:center; gap:clamp(28px,5vw,76px); padding:clamp(42px,7vw,106px) 0 52px }
+  h1 { margin:16px 0; font:600 clamp(2.55rem,4.15vw,4.4rem)/1.08 "IBM Plex Mono",monospace; letter-spacing:-.035em; max-width:13ch }
+  .intro { margin:0 0 26px; max-width:36ch; color:var(--muted) }
+  details { max-width:36ch }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:18px; list-style:none; cursor:pointer; background:var(--cta); color:#fff; width:fit-content; padding:12px 16px; font-weight:600; font-size:.95rem }
+  summary::-webkit-details-marker { display:none }
+  .submit { margin-top:10px; padding:10px 13px; border-left:2px solid var(--cta); font-size:.9rem }
+  .submit a { color:var(--cta); font-weight:600; text-underline-offset:3px }
+  .sheet { min-width:0; margin:0; border:1px solid var(--rule); background:#fff }
+  .sheet-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--rule); padding:12px 15px }
+  .spec-controls { display:flex; flex-wrap:wrap; gap:4px }
+  button { font:600 .81rem "IBM Plex Sans",sans-serif; color:var(--cta); background:#fff; border:1px solid var(--rule); cursor:pointer; padding:7px 10px }
+  button[aria-pressed="true"] { background:#e3edf6; border-color:var(--cta); color:var(--ink) }
+  .drawing { padding:7px; background-color:#F7F9FC; background-image:linear-gradient(#e1e9f1 1px,transparent 1px),linear-gradient(90deg,#e1e9f1 1px,transparent 1px); background-size:20px 20px; background-position:center }
+  .drawing svg { display:block; width:100%; height:auto }
+  .drawing text { font-family:"IBM Plex Mono",monospace; font-size:14px; font-weight:500; fill:#224B72 }
+  .drawing [hidden] { display:none }
+  figcaption { padding:12px 15px; border-top:1px solid var(--rule); display:grid; gap:2px }
+  #spec-title { font-family:"IBM Plex Serif",serif; font-weight:500 }
+  #spec-note { font-size:.86rem; color:var(--muted) }
+  footer { border-top:1px solid var(--rule); color:var(--muted); padding:17px 0 }
+  :focus-visible { outline:2px solid var(--cta); outline-offset:3px }
+  @media (max-width:780px) {
+    .shell { width:calc(100% - 32px) }
+    header { min-height:62px }
+    header .mono { display:none }
+    main { grid-template-columns:minmax(0,1fr); padding:34px 0 28px; gap:26px }
+    h1 { font-size:clamp(2.45rem,10vw,3.8rem) }
+    .sheet-top, figcaption { padding:9px 10px }
+    .drawing text { font-size:16px }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><svg viewBox="0 0 30 26" fill="none" aria-hidden="true"><path d="M2 2h26v5H18v12h10v5H2v-5h10V7H2z" stroke="currentColor" stroke-width="1.6"/></svg>Bentline Steelworks</div>
+    <span class="mono">Fabrication &amp; field erection</span>
+  </header>
+  <main>
+    <div>
+      <div class="mono eyebrow">Structural steel · Moment frames</div>
+      <h1>Wide-flange steel, fitted for the field.</h1>
+      <p class="intro">Shop fabrication and field erection for commercial moment frames, from connection coordination to crane picks.</p>
+      <details>
+        <summary>Send Structural Plans <span aria-hidden="true">↗</span></summary>
+        <div class="submit">Include structural elevations, connection notes, site access, and the target erection date.<br><a href="mailto:?subject=Structural%20steel%20bid%20request&amp;body=Project%20location%3A%0ATarget%20erection%20date%3A%0ASite%20access%3A%0A%0AAttach%20structural%20plans%20and%20connection%20notes.">Draft a bid request</a></div>
+      </details>
+    </div>
+    <figure class="sheet">
+      <div class="sheet-top">
+        <span class="mono">S-01 / Frame elevation</span>
+        <div class="spec-controls" role="group" aria-label="Drawing annotations">
+          <button type="button" data-view="span" aria-pressed="true">Span</button>
+          <button type="button" data-view="load" aria-pressed="false">Load Path</button>
+        </div>
+      </div>
+      <div class="drawing">
+        <svg viewBox="0 0 620 360" role="img" aria-labelledby="drawing-title drawing-desc">
+          <title id="drawing-title">Orthographic steel moment frame and wide-flange section</title>
+          <desc id="drawing-desc">Two columns support a wide-flange beam. The drawing includes a beam section and switchable span or load-path annotations.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m0 0 8 4-8 4z" fill="#38648A"/></marker>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#90acc6" stroke-width=".8"/></pattern>
+          </defs>
+          <g fill="none" stroke="#8caac4" stroke-width="1" stroke-dasharray="8 4">
+            <path d="M112 45v270m310-270v270M61 278h409m-409-156h409M510 112v126m-34-63h69"/>
+          </g>
+          <g stroke="#224B72" stroke-width="1.6" fill="#f7f9fc">
+            <path d="M87 276h50v8H87zm310 0h50v8h-50z"/>
+            <path d="M101 100h22v176h-22zm310 0h22v176h-22z"/>
+            <path d="M91 102h352v43H91z"/>
+            <path d="M91 102h352v6H91zm0 37h352v6H91z" fill="url(#hatch)"/>
+            <path d="M101 110h22v27h-22zm310 0h22v27h-22z" fill="#b6cde3"/>
+            <path d="M485 146h50v7h-21v44h21v7h-50v-7h21v-44h-21z" fill="url(#hatch)"/>
+          </g>
+          <g fill="none" stroke="#426788" stroke-width=".9">
+            <path d="M107 145v129m10-129v129m300-129v129m10-129v129M88 289h48m263 0h48m-347 1-9 7m23-7-9 7m23-7-9 7m291-7-9 7m23-7-9 7m23-7-9 7"/>
+            <path d="M467 169h-17l-13-18M511 208v15"/>
+          </g>
+          <text x="511" y="243" text-anchor="middle">A–A</text>
+          <text x="511" y="264" text-anchor="middle">W-section</text>
+          <g id="span">
+            <g stroke="#38648A" stroke-width="1.2" fill="none">
+              <path d="M112 50v39m310-39v39"/>
+              <path d="M114 62h306" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            </g>
+            <text x="267" y="52" text-anchor="middle">24′–0″ c/c</text>
+            <text x="267" y="328" text-anchor="middle">Column centerlines</text>
+          </g>
+          <g id="load" hidden>
+            <g stroke="#38648A" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+              <path d="M164 60v33"/><path d="M233 60v33"/><path d="M302 60v33"/><path d="M371 60v33"/>
+              <path d="M92 153v106"/><path d="M443 153v106"/>
+            </g>
+            <text x="267" y="50" text-anchor="middle">Gravity load</text>
+            <text x="267" y="328" text-anchor="middle">Reactions at column bases</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption aria-live="polite">
+        <span id="spec-title">24 ft between column centers</span>
+        <span id="spec-note">Illustrative span. Confirm member sizes and connections with the engineer of record.</span>
+      </figcaption>
+    </figure>
+  </main>
+  <footer class="mono">Shop fabrication · Crane coordination · Field erection</footer>
+</div>
+<script>
+  const specs = {
+    span: ['24 ft between column centers', 'Illustrative span. Confirm member sizes and connections with the engineer of record.'],
+    load: ['Gravity load transfers to the column bases', 'Arrows show load direction only. Confirm reactions and lateral demands from the structural plans.']
+  };
+  const buttons = document.querySelectorAll('[data-view]');
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      buttons.forEach(option => {
+        const selected = option === button;
+        option.setAttribute('aria-pressed', selected);
+        document.getElementById(option.dataset.view).toggleAttribute('hidden', !selected);
+      });
+      document.getElementById('spec-title').textContent = specs[view][0];
+      document.getElementById('spec-note').textContent = specs[view][1];
+    });
+  });
+</script>
+</body>
+</html>

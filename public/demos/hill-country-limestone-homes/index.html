@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge &amp; Ledge Homes | Hill Country Custom Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --canvas:#FAF8F4; --ink:#181715; --muted:#524E48; --cta:#1C1917; --accent:#9A7B56; --line:#ded7c9; }
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--ink); background:var(--canvas); font:1.05rem/1.55 "Public Sans",sans-serif }
+  .shell { width:min(100% - 96px,1280px); margin:auto }
+  header { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:80px; border-bottom:1px solid var(--line) }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:1rem }
+  .brand svg { width:36px; flex:none; color:#755a40 }
+  .mono { font:500 .75rem/1.5 "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase }
+  header .mono, .legend { color:var(--muted) }
+  .hero { position:relative; isolation:isolate; display:grid; align-items:center; min-height:620px; margin-top:24px; overflow:hidden; background:#f1e8d7 }
+  .scene { position:absolute; inset:0 0 0 auto; width:90%; height:100%; z-index:-2 }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#faf8f4 0%,#faf8f4 13%,rgba(250,248,244,.96) 27%,rgba(250,248,244,.76) 39%,rgba(250,248,244,.19) 56%,transparent 72%) }
+  .copy { padding:44px 0 50px clamp(28px,5vw,74px); max-width:600px }
+  .eyebrow { display:flex; align-items:center; gap:12px; color:#705438 }
+  .eyebrow::before { content:""; width:32px; height:1px; background:var(--accent) }
+  h1 { margin:22px 0 18px; font:600 clamp(3.25rem,5.65vw,5.85rem)/1.08 Newsreader,Georgia,serif; letter-spacing:-.02em; max-width:10ch }
+  .copy p { max-width:35ch; margin:0 0 28px; color:var(--muted) }
+  details { width:fit-content; max-width:100% }
+  summary, .draft { cursor:pointer; font-weight:700; font-size:.9rem }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:13px 17px; width:fit-content; background:var(--cta); color:white; border-radius:3px; list-style:none }
+  summary::-webkit-details-marker { display:none }
+  .visit { margin-top:12px; padding:13px 16px; background:var(--canvas); border:1px solid var(--line); max-width:34ch; font-size:.875rem }
+  .draft { display:inline-block; margin-top:6px; color:var(--ink); text-underline-offset:3px }
+  .legend { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding:16px 0 18px }
+  :focus-visible { outline:2px solid #805936; outline-offset:4px }
+  @media (max-width:760px) {
+    .shell { width:calc(100% - 32px) }
+    header { min-height:64px }
+    header .mono { display:none }
+    .hero { margin-top:12px; min-height:0; align-items:start; padding-bottom:210px }
+    .copy { padding:26px 17px 20px; max-width:100% }
+    h1 { font-size:clamp(2.85rem,11vw,4rem); max-width:12ch; margin:16px 0 12px }
+    .copy p { margin-bottom:18px }
+    .scene { inset:auto 0 0; width:100%; height:270px }
+    .hero::after { background:linear-gradient(180deg,#faf8f4 0%,#faf8f4 49%,rgba(250,248,244,.14) 70%,transparent 85%) }
+    .legend { font-size:.65rem }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 28" fill="none" aria-hidden="true"><path d="M1 21 13 6l7 9 5-5 10 11M2 25h32M8 21h20" stroke="currentColor" stroke-width="1.5"/></svg>Ridge &amp; Ledge Homes</div>
+    <span class="mono">Custom home building · Central Texas</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <svg class="scene" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Elevation of a low limestone home with deep overhangs, stepped terraces and live oaks on a rocky ridge">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f5ebd7"/><stop offset="1" stop-color="#e5dfc8"/></linearGradient>
+          <linearGradient id="glass" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3d4a44"/><stop offset=".57" stop-color="#747968"/><stop offset="1" stop-color="#b3ab8b"/></linearGradient>
+          <linearGradient id="limestone" x2="1" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#fbefcf"/><stop offset="1" stop-color="#c3a981"/></linearGradient>
+          <pattern id="stonework" width="126" height="30" patternUnits="userSpaceOnUse"><path d="M0 1h126M0 14h126M44 1v13m51-13v13M21 14v16m51-16v16m41-16v16" fill="none" stroke="#8f7a5b" stroke-opacity=".42"/><path d="M5 7h31m79 0h10M26 23h22m43 1h16" stroke="#fff8df" stroke-opacity=".7"/></pattern>
+          <g id="oak"><path d="M52 126 61 68m-3 33-23-28m23 17 26-21" fill="none" stroke="#665640" stroke-width="5"/><path d="M8 72C1 54 15 42 28 41c1-22 29-28 43-18 16-9 35 1 38 15 24 2 33 23 22 36-13 17-48 14-61 10C47 93 16 88 8 72Z" fill="#64694e"/><path d="M14 66c8-12 22-14 33-13 10-19 38-20 53-11 13 3 23 7 25 15-32 0-47 20-78 15Z" fill="#88896a"/><path d="M32 47c10-12 24-15 36-9m10 12c13-8 22-7 32-3" fill="none" stroke="#a3a080" stroke-width="3"/></g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h1100v620H0z"/>
+        <circle cx="902" cy="119" r="56" fill="#fff7e2" opacity=".7"/>
+        <path d="m0 369 212-38 124 14 148-55 103 25 139-43 118 24 98-31 158 23v215H0Z" fill="#c6c4a8"/>
+        <path d="m0 444 217-82 129 22 129-21 140 20 129-37 151 27 205-43v227H0Z" fill="#aaa98a"/>
+        <use href="#oak" transform="translate(938 245) scale(1.02)"/>
+        <use href="#oak" transform="translate(346 243) scale(.91)"/>
+        <path d="m0 470 144-15 163 8 98-29 200 5 88-23 167 17 240-24v211H0Z" fill="#c9b493"/>
+        <path d="m0 509 194-33 125 12 169-33 206 9 96-24 119 19 191-35v33l-183 35-130-19-87 24-199-7-171 32-141-13L0 541Z" fill="#b49a77"/>
+        <path d="m0 542 183-25 151 13 157-33 209 7 87-21 131 16 182-32v20l-181 41-142-25-79 25-202-10-186 37-119-15L0 565Zm0 47 190-39 112 20 183-37 214 7 88-22 128 21 185-40v9l-186 47-131-22-92 29-207-9-176 39-117-16L0 614Z" fill="#ebd5ad"/>
+        <path d="m0 613 193-26 111 15 181-36 214 7 104-30 122 23 175-44v98H0Z" fill="#ad9476"/>
+        <path d="m380 397 620 5 38 39-39 20-598-5-56-22Z" fill="#8f8068" opacity=".38"/>
+        <path d="M407 395h557l42 23H389Z" fill="#f4e8cc"/>
+        <path d="M389 418h617v12H389zM449 432h525v10H449zM492 444h460v9H492z" fill="#aa9270"/>
+        <path d="M410 417h595m-554 14h521m-478 12h457" stroke="#fff1d1" stroke-width="2"/>
+        <path d="M429 258h489v139H429z" fill="url(#limestone)"/>
+        <path d="M429 258h489v139H429z" fill="url(#stonework)"/>
+        <path d="M583 224h196v41H583z" fill="url(#limestone)"/>
+        <path d="M583 224h196v41H583z" fill="url(#stonework)"/>
+        <path d="M580 221h209v6H580zM405 258h549v9H405z" fill="#665746"/>
+        <path d="M415 267h536l-33 18H429Z" fill="#967d5d" opacity=".68"/>
+        <path d="M533 287h296v110H533z" fill="#302c26"/>
+        <path d="M538 291h286v101H538z" fill="url(#glass)"/>
+        <path d="m558 291 35 0-43 101h-12Zm94 0h30l-26 101h-37Zm107 0h19l-31 101h-26Z" fill="#dddbc1" opacity=".22"/>
+        <path d="M537 371c31-9 64-15 96-7 21-11 58-14 88 1 47-8 72-7 104 3v24H537Z" fill="#454d44" opacity=".52"/>
+        <path d="M588 290v104m57-104v104m64-104v104m57-104v104" stroke="#382f25" stroke-width="5"/>
+        <path d="M440 284h69v48h-69zM850 291h49v105h-49z" fill="#423d30"/>
+        <path d="M444 288h61v39h-61zM854 295h41v96h-41z" fill="url(#glass)"/>
+        <path d="M470 287v42m405-33v96M941 269v130" stroke="#584a3a" stroke-width="3"/>
+        <path d="m918 271 23-4v130h-23Z" fill="#6c5945" opacity=".74"/>
+        <g stroke="#777652" stroke-width="2" fill="none"><path d="m994 468-3-18m3 18 8-14m-8 14-10-9m-50 37-2-16m2 16 12-11m-12 11-7-11m137-26 7-18m-7 18-2-14m-39 59 1-20m-1 20 12-13m-12 13-8-7m-592 29 1-15m-1 15 8-10"/></g>
+      </svg>
+      <div class="copy">
+        <div class="mono eyebrow">Texas Hill Country</div>
+        <h1 id="headline">Homes built into the limestone ridge.</h1>
+        <p>We design and build custom homes around the slope of your lot, using native limestone and deep overhangs for summer shade.</p>
+        <details>
+          <summary>Schedule Walk-Through <span aria-hidden="true">↗</span></summary>
+          <div class="visit">Have your property address, site access details, and preferred dates ready.<br><a class="draft" href="mailto:?subject=Hill%20Country%20site%20walk-through&amp;body=Property%20address%3A%0ASite%20access%3A%0APreferred%20dates%3A">Draft a visit request</a></div>
+        </details>
+      </div>
+    </section>
+    <div class="legend mono"><span>South elevation</span><span>Native limestone · Shaded terrace</span></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Follow the roast from charge to drop and compare three coffee profiles from Ember Roasters.">
+<title>Ember Roasters · Small-batch specialty coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #FAF8F4;
+  --paper: #F5EFE6;
+  --ink: #30231C;
+  --muted: #695347;
+  --cta: #60331F;
+  --accent: #9D472D;
+  --line: #D8C8B9;
+  --mono: "DM Mono", monospace;
+  --stage-min: 37rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 1rem/1.5 "DM Sans", sans-serif; }
+.roast { min-height: 100svh; }
+.roast[data-active] { padding-bottom: 145svh; }
+.stage {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--stage-min)));
+  min-height: max(100svh, var(--stage-min));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(.6rem, 2.4vh, 1.65rem);
+  padding: clamp(.85rem, 3.7vh, 2.25rem) clamp(1.1rem, 5.4vw, 6rem);
+  background: radial-gradient(ellipse at 76% 50%, var(--paper), var(--canvas) 68%);
+}
+.masthead, .readout { display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.25rem; }
+.masthead { border-bottom: 1px solid var(--line); padding-bottom: .65rem; }
+.wordmark { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-weight: 700; }
+.wordmark svg { width: 1.25rem; color: var(--accent); }
+.eyebrow, .masthead span, legend, .readout dt, .plot-caption {
+  color: var(--muted);
+  font: 400 .72rem/1.4 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.masthead span { text-align: right; }
+.hero { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); align-items: center; gap: clamp(1rem, 3vw, 4rem); }
+.eyebrow { margin: 0 0 .55rem; }
+h1 { max-width: 11ch; margin: 0; font: 500 clamp(3.3rem, 6.6vw, 7rem)/1.06 "Fraunces", Georgia, serif; letter-spacing: -.025em; }
+.lead { max-width: 34ch; margin: .8rem 0 1.35rem; color: var(--muted); }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: .45rem; padding: 0; }
+.profiles { display: flex; flex-wrap: wrap; gap: .35rem; }
+.profiles label { position: relative; display: inline-flex; cursor: pointer; }
+.profiles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.profiles span { display: grid; align-items: center; min-height: 2.75rem; border: 1px solid var(--line); border-radius: 999px; padding: .34rem .64rem; font-size: .79rem; font-weight: 600; }
+.profiles input:checked + span { background: var(--cta); color: var(--canvas); border-color: var(--cta); }
+.profiles input:focus-visible + span, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+figure { position: relative; min-width: 0; margin: 0; }
+.art { display: block; width: 100%; height: min(57svh, 38rem); overflow: hidden; }
+.art text { fill: var(--muted); font: 400 17px var(--mono); }
+.plot-caption { margin-top: -.15rem; text-align: center; text-transform: none; }
+.readout { border-top: 1px solid var(--line); padding-top: .65rem; }
+dl { display: flex; flex-wrap: wrap; gap: .45rem clamp(.8rem, 4vw, 4.2rem); margin: 0; }
+dd { margin: .15rem 0 0; font: 400 clamp(.81rem, 1.25vw, 1.2rem)/1.25 var(--mono); }
+#notes { margin: .5rem 0 0; color: var(--muted); font-size: .88rem; }
+#follow { flex: none; min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--cta); font: 700 .83rem/1.25 "DM Sans", sans-serif; cursor: pointer; }
+#follow:hover { border-color: var(--cta); }
+#follow[hidden] { display: none; }
+@media (max-width: 760px) {
+  :root { --stage-min: 40rem; }
+  .stage { padding-inline: 1.1rem; }
+  .masthead span { font-size: .65rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .45rem; }
+  h1 { font-size: clamp(2.6rem, 9.7vw, 4.5rem); max-width: 14ch; }
+  .lead { margin: .5rem 0 .7rem; font-size: .94rem; }
+  .art { height: clamp(10rem, 32svh, 21rem); }
+  .art text { font-size: 20px; }
+  .readout { align-items: start; flex-wrap: wrap; }
+  .readout dt { font-size: .64rem; }
+  #follow { min-height: 2.75rem; }
+}
+</style>
+</head>
+<body>
+<main class="roast">
+  <section class="stage" aria-labelledby="headline">
+    <header class="masthead">
+      <strong class="wordmark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 3C9 1 3 8 4 15c1 6 8 7 13 3 5-4 5-12 1-15Z" stroke="currentColor" stroke-width="1.5"/><path d="M17 4c-6 5-2 10-10 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Ember Roasters</strong>
+      <span>Small-batch coffee</span>
+    </header>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow">From charge to drop</p>
+        <h1 id="headline">Every origin has its roast.</h1>
+        <p class="lead">Follow three roast profiles and see how time and heat shape what lands in your cup.</p>
+        <fieldset>
+          <legend>Roast profile</legend>
+          <div class="profiles">
+            <label><input type="radio" name="profile" value="filter" checked><span>Light Filter</span></label>
+            <label><input type="radio" name="profile" value="espresso"><span>Balanced Espresso</span></label>
+            <label><input type="radio" name="profile" value="lot"><span>Single-Origin Lot</span></label>
+          </div>
+        </fieldset>
+        <p id="notes" aria-live="polite">Tasting notes · Lemon peel, honey, black tea</p>
+      </div>
+
+      <figure>
+        <svg class="art" viewBox="0 66 680 402" role="img" aria-labelledby="art-title">
+          <title id="art-title">Roast temperature curve beside a ribbed ceramic pour-over</title>
+          <defs>
+            <linearGradient id="glaze"><stop stop-color="#A36D51"/><stop offset=".27" stop-color="#DEB38E"/><stop offset=".49" stop-color="#F3D6B7"/><stop offset=".73" stop-color="#C89970"/><stop offset="1" stop-color="#A77358"/></linearGradient>
+            <linearGradient id="server"><stop stop-color="#BDA088"/><stop offset=".38" stop-color="#FAE7CD"/><stop offset=".69" stop-color="#E4C5A7"/><stop offset="1" stop-color="#B69780"/></linearGradient>
+            <linearGradient id="grounds" x2="0" y2="1"><stop stop-color="#79513A"/><stop offset="1" stop-color="#3E2417"/></linearGradient>
+            <radialGradient id="shadow"><stop stop-color="#9B6C50" stop-opacity=".32"/><stop offset="1" stop-color="#9B6C50" stop-opacity="0"/></radialGradient>
+            <pattern id="speckle" width="31" height="27" patternUnits="userSpaceOnUse" fill="#684733">
+              <circle cx="3" cy="9" r="1"/><circle cx="16" cy="5" r=".75"/><circle cx="25" cy="18" r="1.25"/><circle cx="10" cy="23" r=".8"/>
+            </pattern>
+            <path id="cone" d="M365 137C378 191 408 249 449 277Q493 295 537 277C579 246 608 191 621 137Z"/>
+            <path id="carafe" d="M448 286Q447 306 418 344Q402 371 408 400Q414 420 493 422Q571 420 578 400Q584 370 568 343Q541 306 538 286Z"/>
+            <clipPath id="curve-window"><rect id="curve-reveal" x="32" y="211" width="3" height="208"/></clipPath>
+          </defs>
+
+          <ellipse cx="508" cy="416" rx="181" ry="39" fill="url(#shadow)"/>
+          <g id="vessel">
+            <path d="M551 310C653 279 661 382 575 391" fill="none" stroke="#AF8E76" stroke-width="20"/>
+            <path d="M552 306C638 280 646 363 576 383" fill="none" stroke="#E4C5A7" stroke-width="9"/>
+            <use href="#carafe" fill="url(#server)" stroke="#B19076"/>
+            <use href="#carafe" fill="url(#speckle)" opacity=".2"/>
+            <path d="M414 398Q489 429 573 397M424 362Q487 380 566 358" fill="none" stroke="#9B7C64" opacity=".29"/>
+            <ellipse cx="493" cy="287" rx="78" ry="15" fill="#C69E7E" stroke="#A97555"/>
+            <use href="#cone" fill="url(#glaze)" stroke="#A97555"/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M382 149Q425 254 459 277M411 160Q442 253 472 282M449 166Q468 255 483 284M493 170V285M537 166Q518 255 503 284M574 160Q544 253 514 282M603 149Q561 254 527 277" stroke="#95644B" stroke-opacity=".48" stroke-width="3"/>
+              <path d="M387 149Q429 254 463 277M416 160Q446 253 476 282M454 166Q471 255 487 284M498 170V285M542 166Q522 255 507 284M579 160Q548 253 518 282M608 149Q565 254 531 277" stroke="#FFEDD4" stroke-opacity=".52" stroke-width="2"/>
+            </g>
+            <use href="#cone" fill="url(#speckle)" opacity=".27"/>
+            <ellipse cx="493" cy="137" rx="128" ry="40" fill="#D8AD88" stroke="#AE7858"/>
+            <ellipse cx="493" cy="138" rx="118" ry="32" fill="#A06C4E"/>
+            <ellipse cx="493" cy="146" rx="104" ry="23" fill="url(#grounds)"/>
+            <ellipse cx="493" cy="146" rx="100" ry="21" fill="url(#speckle)" opacity=".62"/>
+            <path d="M373 142Q489 205 614 143" fill="none" stroke="#F3D8B9" stroke-width="3"/>
+          </g>
+
+          <g stroke="#D8C8B9" fill="none">
+            <path d="M35 244H388M35 307H388M35 370H388" stroke-dasharray="3 6"/>
+            <path d="M35 227V401H388"/>
+          </g>
+          <g text-anchor="start">
+            <text x="42" y="237">200°</text><text x="42" y="300">150°</text><text x="42" y="363">100°</text>
+            <text x="35" y="425">0:00</text><text id="end-time" x="388" y="425" text-anchor="end">8:40</text>
+          </g>
+          <path id="curve-guide" d="M35 257C56 257 67 379 91 379S274 253 388 247" fill="none" stroke="#C4A18D" stroke-width="2" stroke-dasharray="4 5"/>
+          <path id="curve-live" d="M35 257C56 257 67 379 91 379S274 253 388 247" fill="none" stroke="#9D472D" stroke-width="3" clip-path="url(#curve-window)"/>
+          <line id="cursor-line" x1="35" x2="35" y1="257" y2="401" stroke="#9D472D" stroke-opacity=".48"/>
+          <circle id="cursor" cx="35" cy="257" r="5" fill="#9D472D" stroke="#FAF8F4" stroke-width="2"/>
+        </svg>
+        <figcaption class="plot-caption">Bean temperature · Illustrative roast curves</figcaption>
+      </figure>
+    </div>
+
+    <div class="readout">
+      <dl aria-label="Roast telemetry">
+        <div><dt>Elapsed</dt><dd id="time">0:00</dd></div>
+        <div><dt>Bean temp.</dt><dd id="temperature">190 °C</dd></div>
+        <div><dt>Roast phase</dt><dd id="phase">Charge</dd></div>
+      </dl>
+      <button id="follow" type="button" hidden>Follow the roast ↓</button>
+    </div>
+  </section>
+</main>
+<script>
+const profiles = {
+  filter: { seconds: 520, temperatures: [190, 94, 126, 149, 172, 191, 198], crack: .80, notes: 'Lemon peel, honey, black tea' },
+  espresso: { seconds: 630, temperatures: [201, 98, 132, 155, 182, 202, 211], crack: .73, notes: 'Cocoa, toasted almond, caramel' },
+  lot: { seconds: 555, temperatures: [195, 91, 120, 152, 178, 195, 203], crack: .77, notes: 'Red plum, bergamot, brown sugar' }
+};
+const timing = [0, .16, .32, .48, .65, .83, 1];
+const roast = document.querySelector('.roast');
+const vessel = document.querySelector('#vessel');
+const guide = document.querySelector('#curve-guide');
+const trace = document.querySelector('#curve-live');
+const reveal = document.querySelector('#curve-reveal');
+const cursor = document.querySelector('#cursor');
+const cursorLine = document.querySelector('#cursor-line');
+const elapsed = document.querySelector('#time');
+const temperature = document.querySelector('#temperature');
+const phase = document.querySelector('#phase');
+const endTime = document.querySelector('#end-time');
+const notes = document.querySelector('#notes');
+const follow = document.querySelector('#follow');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = value => Math.max(0, Math.min(1, value));
+const xFor = progress => 35 + progress * 353;
+const yFor = degrees => 244 + (200 - degrees) * 1.26;
+const clock = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+let profile = profiles.filter;
+let shape = [...profile.temperatures];
+const velocities = shape.map(() => 0);
+let slopes = velocities.slice();
+let progress = 0;
+let velocity = 0;
+let lastFrame = 0;
+let frame = 0;
+let distance = 1;
+
+function sample(progress) {
+  const next = timing.findIndex(point => point > progress);
+  if (next < 0) return shape.at(-1);
+  const width = timing[next] - timing[next - 1];
+  const t = (progress - timing[next - 1]) / width;
+  const u = 1 - t;
+  const start = shape[next - 1];
+  const end = shape[next];
+  return u * u * (1 + 2 * t) * start + t * t * (1 + 2 * u) * end +
+    width * (u * u * t * slopes[next - 1] - u * t * t * slopes[next]);
+}
+
+function drawCurve() {
+  const rises = shape.slice(1).map((value, index) => (value - shape[index]) / (timing[index + 1] - timing[index]));
+  slopes = [0, ...rises.slice(1).map((rise, index) => {
+    const previous = rises[index];
+    return previous * rise > 0 ? 2 * previous * rise / (previous + rise) : 0;
+  }), rises.at(-1)];
+  const points = timing.map((time, index) => [xFor(time), yFor(shape[index])]);
+  const path = points.reduce((line, [x, y], index) => {
+    if (!index) return 'M' + x + ' ' + y;
+    const [previousX, previousY] = points[index - 1];
+    const third = (x - previousX) / 3;
+    const dt = (timing[index] - timing[index - 1]) / 3;
+    const rise = 1.26 * dt;
+    return line + ' C' + (previousX + third) + ' ' + (previousY - slopes[index - 1] * rise) +
+      ' ' + (x - third) + ' ' + (y + slopes[index] * rise) + ' ' + x + ' ' + y;
+  }, '');
+  guide.setAttribute('d', path);
+  trace.setAttribute('d', path);
+}
+
+function render(progress) {
+  const x = xFor(progress);
+  const degrees = sample(progress);
+  const y = yFor(degrees);
+  reveal.setAttribute('width', x - 32);
+  cursor.setAttribute('cx', x);
+  cursor.setAttribute('cy', y);
+  cursorLine.setAttribute('x1', x);
+  cursorLine.setAttribute('x2', x);
+  cursorLine.setAttribute('y1', y);
+  if (!reduced.matches) vessel.setAttribute('transform', 'translate(493 ' + (295 - 16 * progress) +
+    ') rotate(' + (2 - 4 * progress) + ') scale(' + (.96 + .08 * progress) + ') translate(-493 -287)');
+  else vessel.removeAttribute('transform');
+  elapsed.textContent = clock(Math.round(profile.seconds * progress));
+  temperature.textContent = Math.round(degrees) + ' °C';
+  phase.textContent = progress >= .998 ? 'Drop' : progress >= profile.crack ? 'Development' : progress >= .48 ? 'Browning' : progress >= .16 ? 'Drying' : progress > .018 ? 'Turning' : 'Charge';
+  follow.textContent = progress >= .998 ? 'Restart roast ↑' : progress <= .018 ? 'Follow the roast ↓' : 'Next roast phase ↓';
+}
+
+function step(now) {
+  frame = 0;
+  const target = clamp(scrollY / distance);
+  const dt = lastFrame ? Math.min((now - lastFrame) / 1000, .025) : 1 / 60;
+  lastFrame = now;
+  if (reduced.matches) {
+    progress = target;
+    velocity = 0;
+    shape = [...profile.temperatures];
+    velocities.fill(0);
+  } else {
+    velocity += ((target - progress) * 155 - velocity * 23) * dt;
+    progress += velocity * dt;
+    shape = shape.map((value, index) => {
+      velocities[index] += ((profile.temperatures[index] - value) * 155 - velocities[index] * 23) * dt;
+      return value + velocities[index] * dt;
+    });
+  }
+  const moving = Math.abs(target - progress) > .0004 || Math.abs(velocity) > .004 ||
+    shape.some((value, index) => Math.abs(profile.temperatures[index] - value) > .02 || Math.abs(velocities[index]) > .08);
+  if (!moving) {
+    progress = target;
+    shape = [...profile.temperatures];
+    lastFrame = 0;
+    velocity = 0;
+    velocities.fill(0);
+  }
+  drawCurve();
+  render(clamp(progress));
+  if (moving) schedule();
+}
+
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(step);
+}
+
+function measure() {
+  distance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  schedule();
+}
+
+roast.dataset.active = '';
+follow.hidden = false;
+document.querySelector('fieldset').addEventListener('change', event => {
+  profile = profiles[event.target.value];
+  notes.textContent = 'Tasting notes · ' + profile.notes;
+  endTime.textContent = clock(profile.seconds);
+  schedule();
+});
+follow.addEventListener('click', () => {
+  const current = clamp(scrollY / distance);
+  const next = [.07, .17, .49, profile.crack + .01, 1].find(stop => stop > current + .005) ?? 0;
+  scrollTo({ top: next * distance, behavior: reduced.matches ? 'instant' : 'smooth' });
+});
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', measure);
+reduced.addEventListener('change', schedule);
+document.fonts.ready.then(measure);
+measure();
+</script>
+</body>
+</html>
