@@ -22,7 +22,7 @@
   }
 
   .filter-input {
-    @apply block min-h-11 w-full min-w-0 rounded-md border border-line bg-white px-3 text-base text-ink placeholder:text-muted;
+    @apply block min-h-10 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-sm text-ink placeholder:text-muted;
   }
 
   .category-pill {
@@ -42,7 +42,7 @@
   }
 
   .toolbar-button {
-    @apply inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-2.5 py-1.5 text-sm font-medium leading-tight transition-colors hover:bg-stone;
+    @apply inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-sm font-medium leading-tight transition-colors hover:bg-stone;
   }
 
   .toolbar-button svg {
@@ -68,15 +68,15 @@
   }
 
   .markdown-content h1 {
-    @apply mt-0 text-4xl;
+    @apply mt-0 text-3xl;
   }
 
   .markdown-content h2 {
-    @apply text-3xl;
+    @apply text-2xl;
   }
 
   .markdown-content :is(h3, h4, h5, h6) {
-    @apply text-2xl;
+    @apply text-xl;
   }
 
   .markdown-content blockquote {

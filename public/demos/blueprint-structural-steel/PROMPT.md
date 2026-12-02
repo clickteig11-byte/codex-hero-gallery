@@ -28,10 +28,8 @@ Adapt the structural steel concept to a technical mono drawing sheet. Use a hair
    - Keep visible copy 100% focused on the business—never mention visual terms like "aura", "scrim", or "glassmorphism" in the UI copy.
 
 ## 3. Harsh 100-Point Anti-Slop Gate
-Before adding this entry to the Batch B manifest, score it strictly out of 100 (minimum **90/100** required):
+Before registering this demo in `src/data/demos.json`, score it strictly out of 100 (minimum **90/100** required):
 - **Anti-Slop Discipline (25 pts):** Zero AI tropes, zero forbidden patterns.
 - **Typography & Hierarchy (25 pts):** Crisp H1 < 10 words, non-slop Google Font pairing, tight tracking.
 - **Surface, Scrim & Contrast (25 pts):** Clean gradients/SVG/Three.js geometry, WCAG-legible contrast.
 - **Domain & Conversion Fit (25 pts):** Specific industry CTA and believable trust/conversion affordance.
-
-Record the entry in `/tmp/demos-batch-b.json` for the gallery merge.

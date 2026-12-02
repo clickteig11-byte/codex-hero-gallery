@@ -28,7 +28,7 @@ Use three extruded limestone arches to show how depth and sunlight affect a pass
    - Keep visible copy 100% focused on the business—never mention visual terms like "aura", "scrim", or "glassmorphism" in the UI copy.
 
 ## 3. Harsh 100-Point Anti-Slop Gate
-Before writing the entry to `/tmp/demos-batch-c.json`, score it strictly out of 100 (minimum **90/100** required):
+Before registering this demo in `src/data/demos.json`, score it strictly out of 100 (minimum **90/100** required):
 - **Anti-Slop Discipline (25 pts):** Zero AI tropes, zero forbidden patterns.
 - **Typography & Hierarchy (25 pts):** Crisp H1 < 10 words, non-slop Google Font pairing, tight tracking.
 - **Surface, Scrim & Contrast (25 pts):** Clean gradients/SVG/Three.js geometry, WCAG-legible contrast.

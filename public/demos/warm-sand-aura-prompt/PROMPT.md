@@ -29,7 +29,7 @@ Build a **self-contained, single-file HTML demo** at `public/demos/warm-sand-aur
 A centered 45rem column holds the headline, prompt pill, three starter buttons, and inline brief. The bottom navigation links to Method, For practices, and Privacy. Two overlapping CSS radial gradients in peach and cream (#FFF6D6) blur behind the white prompt form. The inline brief has a solid reading surface. Selecting a starter fills the prompt and displays its prepared architectural brief. Submitting a custom prompt uses a local brief scaffold. The footer opens studio information and explains how project notes are handled.
 
 ## 3. Harsh 100-Point Anti-Slop Gate
-Before adding this entry to the batch manifest, score it strictly out of 100 (minimum **90/100** required):
+Before registering this demo in `src/data/demos.json`, score it strictly out of 100 (minimum **90/100** required):
 - **Anti-Slop Discipline (25 pts):** Zero AI tropes, zero forbidden patterns.
 - **Typography & Hierarchy (25 pts):** Crisp H1 < 10 words, non-slop Google Font pairing, tight tracking.
 - **Surface, Scrim & Contrast (25 pts):** Clean CSS gradients or SVG geometry, WCAG-legible contrast.

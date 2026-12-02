@@ -29,7 +29,7 @@ Build a **self-contained, single-file HTML demo** at `public/demos/dot-matrix-co
 A centered headline and command bar sit above four wrapping support actions and an inline result region. Sixteen-pixel radial dot tiles fade inward through mirrored CSS masks. The white search surface defines the working area. Selecting the shortcut button or pressing Cmd/Ctrl+K focuses search. The query filters action names and keywords live. Enter opens the first match, Escape clears the search, and selecting an action shows a sample queue summary.
 
 ## 3. Harsh 100-Point Anti-Slop Gate
-Before adding this entry to the batch manifest, score it strictly out of 100 (minimum **90/100** required):
+Before registering this demo in `src/data/demos.json`, score it strictly out of 100 (minimum **90/100** required):
 - **Anti-Slop Discipline (25 pts):** Zero AI tropes, zero forbidden patterns.
 - **Typography & Hierarchy (25 pts):** Crisp H1 < 10 words, non-slop Google Font pairing, tight tracking.
 - **Surface, Scrim & Contrast (25 pts):** Clean CSS gradients or SVG geometry, WCAG-legible contrast.

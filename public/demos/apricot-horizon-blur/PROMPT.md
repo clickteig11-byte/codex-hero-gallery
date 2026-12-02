@@ -29,7 +29,7 @@ Build a **self-contained, single-file HTML demo** at `public/demos/apricot-horiz
 The desktop grid gives 55% to the product copy and unified email form and 45% to the right-side orb. A #FBE6D4-to-#FFFDFB horizon sits behind three offset radial layers in #F9D5B8, #F7C6C7, and #FFF2DC with a 64px desktop blur. Native email validation precedes an inline confirmation for the current visit. Editing the address resets the form state. The address stays in the page.
 
 ## 3. Harsh 100-Point Anti-Slop Gate
-Before adding this entry to the batch manifest, score it strictly out of 100 (minimum **90/100** required):
+Before registering this demo in `src/data/demos.json`, score it strictly out of 100 (minimum **90/100** required):
 - **Anti-Slop Discipline (25 pts):** Zero AI tropes, zero forbidden patterns.
 - **Typography & Hierarchy (25 pts):** Crisp H1 < 10 words, non-slop Google Font pairing, tight tracking.
 - **Surface, Scrim & Contrast (25 pts):** Clean CSS gradients or SVG geometry, WCAG-legible contrast.

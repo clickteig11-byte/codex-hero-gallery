@@ -29,7 +29,7 @@ Build a **self-contained, single-file HTML demo** at `public/demos/pure-white-sv
 Two intentional headline lines and a short subhead sit above two side-by-side pill actions. The center column reserves the lower third for the ribbons. Three overlapping inline cubic Bézier ribbons use #D9D2FF, #C9EEFF, and #E0F7F4 washes. Each translucent path adds color at the crossings. The solid action opens an editable outline exercise. The hairline action opens a worked outline about the last bus home.
 
 ## 3. Harsh 100-Point Anti-Slop Gate
-Before adding this entry to the batch manifest, score it strictly out of 100 (minimum **90/100** required):
+Before registering this demo in `src/data/demos.json`, score it strictly out of 100 (minimum **90/100** required):
 - **Anti-Slop Discipline (25 pts):** Zero AI tropes, zero forbidden patterns.
 - **Typography & Hierarchy (25 pts):** Crisp H1 < 10 words, non-slop Google Font pairing, tight tracking.
 - **Surface, Scrim & Contrast (25 pts):** Clean CSS gradients or SVG geometry, WCAG-legible contrast.
